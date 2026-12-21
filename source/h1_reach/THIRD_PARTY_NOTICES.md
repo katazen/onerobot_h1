@@ -17,13 +17,14 @@ No blanket copyright-header replacement was performed. The project code and OneR
 
 ## SolidWorks to URDF Exporter attribution
 
-Five of the six URDF files contain a generated-file comment identifying
+Five of the seven URDF files contain a generated-file comment identifying
 SolidWorks to URDF Exporter, commit `1.6.0-4-g7f85cfe`, and Stephen Brawner as
 the exporter author. This includes the three previously covered URDF files and
 `source/h1_reach/h1_reach/assets/urdf/A1_2026/a1_l.urdf` and
 `source/h1_reach/h1_reach/assets/urdf/A1_2026/bimanual_stand/a1_bimanual_stand.urdf`.
 The comment is not
-present in `source/h1_reach/h1_reach/assets/urdf/A1_2026/a1_r.urdf`, so this
+present in `source/h1_reach/h1_reach/assets/urdf/A1_2026/a1_r.urdf` or
+`source/h1_reach/h1_reach/assets/urdf/A1_URDF_V2_1/urdf/A1_URDF_V2_1.urdf`, so this
 notice does not infer file-local tool
 attribution where the source file does not provide it. The exporter source code
 is not vendored in this repository. Its software license is separate from the
