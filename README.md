@@ -18,11 +18,25 @@ no gripper.*
 
 The repository provides an Isaac Lab articulation configuration, a manager-based end-effector reach task, RSL-RL training and playback scripts, and a MuJoCo sim-to-sim validation path. It is not an official Isaac Lab asset or task.
 
+## Latest robot description: A1 V2.1
+
+[**Bimanual A1 with two grippers**](source/h1_reach/h1_reach/assets/urdf/A1_URDF_V2_1/) · [URDF](source/h1_reach/h1_reach/assets/urdf/A1_URDF_V2_1/urdf/A1_URDF_V2_1.urdf) · [Checksums](source/h1_reach/h1_reach/assets/urdf/A1_URDF_V2_1/SHA256SUMS)
+
+V2.1 contains two seven-joint arms, two gripper drivers and 14 linked finger joints.
+Load the URDF with its adjacent mesh directory. All effort and velocity limits
+in the source are placeholders. See the model notes before using a controller.
+
+The [Isaac Lab contribution](https://github.com/isaac-sim/IsaacLab/pull/7446)
+uses the [pinned, gripper-free review models](https://github.com/katazen/onerobot_h1/releases/tag/onerobotics-a1-2026-review-v1).
+The poses pictured above are from those earlier models. V2.1 has different
+link and joint names; it is a separate source asset, not a drop-in replacement
+for the existing Reach configurations.
+
 ## Project status
 
 - The Isaac Lab maintainer direction in [Issue #7095](https://github.com/isaac-sim/IsaacLab/issues/7095)
   is to contribute the **OneRobotics A1 asset and Reach environment together**.
-- The review branch targets current Isaac Lab `develop`: robot configurations
+- The review branch targets Isaac Lab `main`: robot configurations
   live in `isaaclab_assets`, while the Reach environments live under
   `isaaclab_tasks/contrib/reach` alongside the OpenArm contribution.
 - The current candidate is
@@ -35,7 +49,7 @@ The repository provides an Isaac Lab articulation configuration, a manager-based
 - The legacy `h1_reach` package name and `Template-A1-Reach-*` Gym IDs are intentionally retained during Phase 1 to avoid breaking existing users.
 - An authentic Isaac Lab render is included above. The underlying OneRobotics A1 model is covered by the asset license described below; third-party Isaac Lab/Isaac Sim scene elements in the screenshot remain subject to their own terms.
 
-## Current Isaac Lab contribution snapshot
+## Historical Isaac Lab contribution snapshot (August 2026)
 
 As of 2026-08-31, the candidate contribution is aligned as follows:
 
@@ -70,10 +84,7 @@ also passed for both tasks. They were not repeated after the final rebase
 because the intervening upstream commits did not touch the A1 runtime path;
 these are integration checks, not convergence claims.
 
-The branch is **ready for a Draft PR**, while NVIDIA legal approval and the
-final asset-hosting decision remain merge gates. No upstream PR has been opened
-and no comment has been posted to Issue #7095. See the
-[current compare view](https://github.com/isaac-sim/IsaacLab/compare/develop...T1Amoo:IsaacLab:contrib/onerobotics-a1-reach).
+The results above apply only to the August snapshot. See [PR #7446](https://github.com/isaac-sim/IsaacLab/pull/7446) for the current review.
 
 ## Features
 
@@ -94,7 +105,7 @@ and no comment has been posted to Issue #7095. See the
 The legacy external extension in this repository was validated against Isaac Lab
 `release/3.0.0-beta2`; its historical commands and Gym IDs remain unchanged. The
 separate upstream contribution is maintained against current Isaac Lab
-`develop` and consumes the `A1_2026` model files in this repository through a
+`main` and consumes the `A1_2026` model files in this repository through a
 portable review-stage asset loader. It does not import this legacy extension's
 task or actuator configuration. These two compatibility statements should not
 be conflated.
@@ -178,7 +189,8 @@ source/h1_reach/
     tasks/manager_based/
       h1_reach/                # legacy package path for the reach task
     assets/
-      urdf/A1_2026/            # current single-arm and bimanual-stand sources
+      urdf/A1_URDF_V2_1/       # dual-arm source with two grippers
+      urdf/A1_2026/            # gripper-free review sources
       urdf/A1/                 # legacy single-arm URDF model inventory
       urdf/A1_dual/            # legacy dual-arm URDF model inventory
       meshes/                  # STL geometry
@@ -205,8 +217,8 @@ Reach environment to `source/isaaclab_tasks/isaaclab_tasks/contrib/reach`.
 The contribution branch now contains the table-mounted fixed-base right-arm
 task plus the hardware-team-supplied bimanual-with-stand model and task. The
 table mount belongs only to the unimanual Reach scene; the canonical right-arm
-asset remains standalone. The branch is being reviewed before an upstream PR
-is opened. Technical acceptance and NVIDIA legal approval of the asset are
+asset remains standalone. The branch is under review in
+[PR #7446](https://github.com/isaac-sim/IsaacLab/pull/7446). Technical acceptance and NVIDIA legal approval of the asset are
 separate remaining review gates.
 
 The exact source bytes used by the Isaac Lab review branch are recorded in
@@ -216,4 +228,4 @@ asset URI.
 
 See [`OPEN_SOURCE_PREP.md`](OPEN_SOURCE_PREP.md) for the original Phase 1 audit,
 historical test results, licensing record, and Phase 2 plan recorded on
-2026-08-14. The current contribution status is the snapshot above.
+2026-08-14. See PR #7446 for current contribution status.
